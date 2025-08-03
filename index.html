@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض أبو طنطاوي للسيارات - المنيا</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #198754;
+            --accent-color: #ff6b35;
+            --dark-color: #212529;
+            --light-color: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f5f5f5;
+            padding-top: 56px;
+        }
+        
+        .navbar {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1485291571150-772bcfc10da5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            height: 80vh;
+            position: relative;
+        }
+        
+        .car-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: white;
+        }
+        
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .car-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .features-section {
+            background-color: var(--light-color);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .manager-section {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+        
+        .manager-img {
+            width: 150px;
+            height: 150px;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            object-fit: cover;
+        }
+        
+        .contact-form .form-control {
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        
+        .contact-form .form-control:focus {
+            box-shadow: none;
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 10px 25px;
+            font-weight: bold;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-accent:hover {
+            background-color: #e05a2a;
+            color: white;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+        }
+        
+        .social-icon {
+            font-size: 1.5rem;
+            margin: 0 10px;
+            color: white;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            color: var(--accent-color);
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+        
+        .map-container {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: 400px;
+        }
+        
+        .egypt-flag {
+            background: linear-gradient(to bottom, #ce1126 33.3%, white 33.3%, white 66.6%, #ce1126 66.6%);
+            position: relative;
+            width: 20px;
+            height: 15px;
+            display: inline-block;
+            margin-left: 5px;
+            border: 1px solid #333;
+        }
+        
+        .egypt-flag:after {
+            content: '☥';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8px;
+            color: #000;
+        }
+        
+        .car-details-modal img {
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .car-specs i {
+            color: var(--primary-color);
+            width: 25px;
+        }
+        
+        .showroom-img {
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .location-badge {
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .additional-cars {
+            display: none;
+        }
+        
+        .car-specs p {
+            margin-bottom: 10px;
+        }
+        
+        .modal-header .btn-close {
+            margin-left: 0;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-car me-2"></i>معرض أبو طنطاوي للسيارات
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cars">السيارات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">عن المعرض</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">تواصل معنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#location">الموقع</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم البطل -->
+    <section class="hero-section">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-md-8 text-white">
+                    <div class="location-badge mb-3">
+                        <i class="fas fa-map-marker-alt me-2"></i>
+                        المنيا، مصر
+                      
+                    </div>
+                    <h1 class="display-4 fw-bold">مرحباً بكم في معرض أبو طنطاوي للسيارات</h1>
+                    <p class="lead mt-3">أفضل تشكيلة سيارات جديدة ومستعملة بأسعار تنافسية وجودة عالية في محافظة المنيا</p>
+                    <div class="mt-4">
+                        <a href="#cars" class="btn btn-accent btn-lg me-2">تصفح السيارات</a>
+                        <a href="tel:+201129415425" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-phone-alt me-2"></i>اتصل بنا
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- مميزات المعرض -->
+    <section class="py-5 features-section">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-car-alt"></i>
+                    </div>
+                    <h3>سيارات متنوعة</h3>
+                    <p>أحدث الموديلات من جميع الماركات العالمية بأسعار مناسبة</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>ضمان وجودة</h3>
+                    <p>ضمان لمدة عام على جميع السيارات وفحص فني شامل</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>تمويل ميسر</h3>
+                    <p>تسهيلات في الدفع وبرامج تمويل متنوعة مع البنوك</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم السيارات -->
+    <section id="cars" class="py-5 bg-white">
+        <div class="container">
+            <h2 class="section-title">أحدث السيارات</h2>
+            <div class="row g-4">
+                <!-- سيارة 1 -->
+                <div class="col-md-4">
+                    <div class="car-card h-100">
+                        <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="car-img" alt="سيارة تويوتا">
+                        <div class="card-body">
+                            <h5 class="card-title">تويوتا كامري 2023</h5>
+                            <p class="card-text">
+                                <i class="fas fa-gas-pump me-2"></i>بنزين
+                                <i class="fas fa-cog ms-3 me-2"></i>أوتوماتيك
+                                <i class="fas fa-road ms-3 me-2"></i>25,000 كم
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-primary">550,000 ج.م</span>
+                                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#carModal1">تفاصيل أكثر</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- سيارة 2 -->
+                <div class="col-md-4">
+                    <div class="car-card h-100">
+                        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="car-img" alt="سيارة هوندا">
+                        <div class="card-body">
+                            <h5 class="card-title">هوندا سيفيك 2022</h5>
+                            <p class="card-text">
+                                <i class="fas fa-gas-pump me-2"></i>بنزين
+                                <i class="fas fa-cog ms-3 me-2"></i>أوتوماتيك
+                                <i class="fas fa-road ms-3 me-2"></i>18,000 كم
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-primary">480,000 ج.م</span>
+                                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#carModal2">تفاصيل أكثر</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- سيارة 3 -->
+                <div class="col-md-4">
+                    <div class="car-card h-100">
+                        <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="car-img" alt="سيارة نيسان">
+                        <div class="card-body">
+                            <h5 class="card-title">نيسان صني 2023</h5>
+                            <p class="card-text">
+                                <i class="fas fa-gas-pump me-2"></i>بنزين
+                                <i class="fas fa-cog ms-3 me-2"></i>أوتوماتيك
+                                <i class="fas fa-road ms-3 me-2"></i>12,000 كم
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-primary">320,000 ج.م</span>
+                                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#carModal3">تفاصيل أكثر</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- سيارات إضافية مخفية -->
+                <div class="additional-cars">
+                    <!-- سيارة 4 -->
+                    <div class="col-md-4">
+                        <div class="car-card h-100">
+                            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="car-img" alt="سيارة بي إم دبليو">
+                            <div class="card-body">
+                                <h5 class="card-title">بي إم دبليو X5 2023</h5>
+                                <p class="card-text">
+                                    <i class="fas fa-gas-pump me-2"></i>بنزين
+                                    <i class="fas fa-cog ms-3 me-2"></i>أوتوماتيك
+                                    <i class="fas fa-road ms-3 me-2"></i>15,000 كم
+                                </p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="h5 text-primary">1,250,000 ج.م</span>
+                                    <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#carModal4">تفاصيل أكثر</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- سيارة 5 -->
+                    <div class="col-md-4">
+                        <div class="car-card h-100">
+                            <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="car-img" alt="سيارة هيونداي">
+                            <div class="card-body">
+                                <h5 class="card-title">هيونداي النترا 2023</h5>
+                                <p class="card-text">
+                                    <i class="fas fa-gas-pump me-2"></i>بنزين
+                                    <i class="fas fa-cog ms-3 me-2"></i>أوتوماتيك
+                                    <i class="fas fa-road ms-3 me-2"></i>10,000 كم
+                                </p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="h5 text-primary">450,000 ج.م</span>
+                                    <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#carModal5">تفاصيل أكثر</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                   
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button id="showAllCars" class="btn btn-accent btn-lg">عرض جميع السيارات</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض الصور -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">معرض الصور</h2>
+            <div class="row g-4">
+                <div class="col-md-3 col-6">
+                    <img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="showroom-img w-100" alt="معرض السيارات">
+                </div>
+                <div class="col-md-3 col-6">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="showroom-img w-100" alt="سيارة فاخرة">
+                </div>
+                <div class="col-md-3 col-6">
+                    <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="صيانة السيارات" class="showroom-img w-100">
+                </div>
+                <div class="col-md-3 col-6">
+                    <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="عرض السيارات" class="showroom-img w-100">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المدير طارق علي -->
+    <section id="about" class="py-5 manager-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center">
+                    <img src="ta.jpeg" class="manager-img rounded-circle" alt="طارق علي">
+                    <h3 class="mt-3">طارق علي</h3>
+                    <p>مدير معرض أبو طنطاوي</p>
+                </div>
+                <div class="col-md-8">
+                    <h2 class="section-title text-white">كلمة المدير</h2>
+                    <p class="lead">يسعدني أن أرحب بكم في معرض أبو طنطاوي للسيارات بالمنيا، الذي تأسس عام 2010 بغرض تقديم أفضل الخدمات لعملائنا الكرام في صعيد مصر. نحن نحرص على توفير أفضل السيارات الجديدة والمستعملة مع ضمان الجودة والموثوقية.</p>
+                    <p>معرضنا يضم فريقاً من الخبراء في مجال السيارات لمساعدتكم في اختيار السيارة المناسبة لاحتياجاتكم وميزانيتكم. كما نقدم خدمات ما بعد البيع وضمان على جميع السيارات.</p>
+                    <div class="mt-4">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-phone-alt me-3"></i>
+                            <span>+20 11 29 41 54 25</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-envelope me-3"></i>
+                            <span>tariq@abutantawi.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تواصل معنا -->
+    <section id="contact" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">تواصل معنا</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <form class="contact-form">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">الاسم الكامل</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">البريد الإلكتروني</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">رقم الجوال</label>
+                            <input type="tel" class="form-control" id="phone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">الرسالة</label>
+                            <textarea class="form-control" id="message" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">إرسال الرسالة</button>
+                    </form>
+                </div>
+                <div class="col-md-6">
+                    <div class="bg-white p-4 rounded shadow mb-4">
+                        <h4>معلومات التواصل</h4>
+                        <p><i class="fas fa-map-marker-alt me-2"></i> المنيا، جمهورية مصر العربية</p>
+                        <p><i class="fas fa-phone-alt me-2"></i> +20 11 29 41 54 25</p>
+                        <p><i class="fas fa-envelope me-2"></i> info@abutantawi.com</p>
+                        <p><i class="fas fa-clock me-2"></i> الأحد - الخميس: 9 صباحاً - 9 مساءً</p>
+                        <p><i class="fas fa-car me-2"></i> الجمعة: 4 مساءً - 10 مساءً</p>
+                    </div>
+                    
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d228286.40179715775!2d30.611473620406003!3d27.641037572199627!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1449155f6c8f97bd%3A0x5f8f2a1b9d2b1a2a!2sMinya%2C%20Minya%20Governorate!5e0!3m2!1sen!2seg!4v1651234567890!5m2!1sen!2seg" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h4><i class="fas fa-car me-2"></i>معرض أبو طنطاوي للسيارات</h4>
+                    <p class="mt-3">نسعى لتقديم أفضل الخدمات لعملائنا الكرام في المنيا ومحافظات الصعيد بجودة عالية وأسعار منافسة.</p>
+                    <div class="d-flex align-items-center mt-3">
+                        <i class="fas fa-phone-alt me-2"></i>
+                        <span>+20 11 29 41 54 25</span>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h4>روابط سريعة</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">الرئيسية</a></li>
+                        <li class="mb-2"><a href="#cars" class="text-white text-decoration-none">السيارات</a></li>
+                        <li class="mb-2"><a href="#about" class="text-white text-decoration-none">عن المعرض</a></li>
+                        <li class="mb-2"><a href="#contact" class="text-white text-decoration-none">تواصل معنا</a></li>
+                        <li class="mb-2"><a href="#location" class="text-white text-decoration-none">الموقع</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h4>تابعنا على</h4>
+                    <div class="mt-3">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="mt-4">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Flag_of_Egypt.svg/800px-Flag_of_Egypt.svg.png" alt="علم مصر" style="width: 40px; height: 25px; border: 1px solid #ccc;">
+                        <span class="ms-2">المنيا، جمهورية مصر العربية</span>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center pt-2">
+                <p>جميع الحقوق محفوظة &copy; 2025 معرض أبو طنطاوي للسيارات - المنيا، مصر</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Car Details -->
+    <div class="modal fade" id="carModal1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">تويوتا كامري 2023</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body car-details-modal">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-100" alt="تويوتا كامري">
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-primary">550,000 ج.م</h4>
+                            <p class="lead">سيارة سيدان فاخرة من تويوتا موديل 2023</p>
+                            <div class="car-specs">
+                                <p><i class="fas fa-gas-pump"></i> نوع الوقود: بنزين</p>
+                                <p><i class="fas fa-cog"></i> ناقل الحركة: أوتوماتيك</p>
+                                <p><i class="fas fa-road"></i> المسافة المقطوعة: 25,000 كم</p>
+                                <p><i class="fas fa-paint-brush"></i> اللون: أبيض لؤلؤي</p>
+                                <p><i class="fas fa-horse-head"></i> القوة: 203 حصان</p>
+                                <p><i class="fas fa-car"></i> الفئة: سيدان متوسطة</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h5>المواصفات الفنية</h5>
+                        <ul>
+                            <li>محرك 4 سلندر سعة 2.5 لتر</li>
+                            <li>نظام ملاحة متكامل</li>
+                            <li>شاشة تعمل باللمس 8 بوصة</li>
+                            <li>كاميرا خلفية</li>
+                            <li>تحكم كروز ذكي</li>
+                            <li>نظام صوتي عالي الجودة</li>
+                            <li>فتحة سقف بانورامية</li>
+                            <li>مقاعد جلدية فاخرة</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                    <a href="tel:+201129415425" class="btn btn-accent">
+                        <i class="fas fa-phone-alt me-2"></i>اتصل لطلب السيارة
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Car 2 -->
+    <div class="modal fade" id="carModal2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">هوندا سيفيك 2022</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body car-details-modal">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-100" alt="هوندا سيفيك">
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-primary">480,000 ج.م</h4>
+                            <p class="lead">سيارة سيدان رياضية من هوندا موديل 2022</p>
+                            <div class="car-specs">
+                                <p><i class="fas fa-gas-pump"></i> نوع الوقود: بنزين</p>
+                                <p><i class="fas fa-cog"></i> ناقل الحركة: أوتوماتيك</p>
+                                <p><i class="fas fa-road"></i> المسافة المقطوعة: 18,000 كم</p>
+                                <p><i class="fas fa-paint-brush"></i> اللون: أحمر لامع</p>
+                                <p><i class="fas fa-horse-head"></i> القوة: 180 حصان</p>
+                                <p><i class="fas fa-car"></i> الفئة: سيدان رياضية</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h5>المواصفات الفنية</h5>
+                        <ul>
+                            <li>محرك 4 سلندر سعة 1.5 لتر تيربو</li>
+                            <li>شاشة معلومات رقمية 7 بوصة</li>
+                            <li>نظام أمان متكامل</li>
+                            <li>تحكم بالسرعة التكيفي</li>
+                            <li>نظام صوتي عالي الجودة</li>
+                            <li>إضاءة LED أمامية وخلفية</li>
+                            <li>مقاعد رياضية قابلة للتعديل</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                    <a href="tel:+201129415425" class="btn btn-accent">
+                        <i class="fas fa-phone-alt me-2"></i>اتصل لطلب السيارة
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Car 3 -->
+    <div class="modal fade" id="carModal3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">نيسان صني 2023</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body car-details-modal">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-100" alt="نيسان صني">
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-primary">320,000 ج.م</h4>
+                            <p class="lead">سيارة سيدان اقتصادية من نيسان موديل 2023</p>
+                            <div class="car-specs">
+                                <p><i class="fas fa-gas-pump"></i> نوع الوقود: بنزين</p>
+                                <p><i class="fas fa-cog"></i> ناقل الحركة: أوتوماتيك</p>
+                                <p><i class="fas fa-road"></i> المسافة المقطوعة: 12,000 كم</p>
+                                <p><i class="fas fa-paint-brush"></i> اللون: فضي معدني</p>
+                                <p><i class="fas fa-horse-head"></i> القوة: 110 حصان</p>
+                                <p><i class="fas fa-car"></i> الفئة: سيدان صغيرة</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h5>المواصفات الفنية</h5>
+                        <ul>
+                            <li>محرك 4 سلندر سعة 1.6 لتر</li>
+                            <li>شاشة تعمل باللمس 7 بوصة</li>
+                            <li>كاميرا خلفية</li>
+                            <li>نظام بلوتوث</li>
+                            <li>وسائد هوائية أمامية وجانبية</li>
+                            <li>نظام مساعدة على الصعود</li>
+                            <li>تكييف هواء قوي</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                    <a href="tel:+201129415425" class="btn btn-accent">
+                        <i class="fas fa-phone-alt me-2"></i>اتصل لطلب السيارة
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Car 4 -->
+    <div class="modal fade" id="carModal4" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">بي إم دبليو X5 2023</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body car-details-modal">
+                    <!-- محتوى تفاصيل السيارة -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                    <a href="tel:+201129415425" class="btn btn-accent">
+                        <i class="fas fa-phone-alt me-2"></i>اتصل لطلب السيارة
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Car 5 -->
+    <div class="modal fade" id="carModal5" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">هيونداي النترا 2023</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body car-details-modal">
+                    <!-- محتوى تفاصيل السيارة -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                    <a href="tel:+201129415425" class="btn btn-accent">
+                        <i class="fas fa-phone-alt me-2"></i>اتصل لطلب السيارة
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Car 6 -->
+    <div class="modal fade" id="carModal6" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">كيا سيراتو 2023</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body car-details-modal">
+                    <!-- محتوى تفاصيل السيارة -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                    <a href="tel:+201129415425" class="btn btn-accent">
+                        <i class="fas fa-phone-alt me-2"></i>اتصل لطلب السيارة
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // تنشيط الروابط في شريط التنقل
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // تنشيط التمرير السلس
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // زر عرض جميع السيارات
+            document.getElementById('showAllCars').addEventListener('click', function() {
+                const additionalCars = document.querySelector('.additional-cars');
+                additionalCars.style.display = 'flex';
+                additionalCars.classList.add('row', 'g-4');
+                this.style.display = 'none';
+            });
+            
+            // إدارة إرسال النموذج
+            const contactForm = document.querySelector('.contact-form');
+            if(contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('تم إرسال رسالتك بنجاح! سنتصل بك في أقرب وقت.');
+                    contactForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
